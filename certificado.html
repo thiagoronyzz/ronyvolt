@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Seu certificado de conclusão da trilha completa de IA da NeuroMind Academy — gerado em canvas, com código de verificação.">
+  <meta name="theme-color" content="#6C3AED">
+  <title>Certificado · NeuroMind Academy</title>
+  <script>try{var s=JSON.parse(localStorage.getItem("neuromind_v1")||"{}");document.documentElement.setAttribute("data-theme",s.theme||"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <div class="container" style="padding-bottom:4rem">
+      <div class="section-head reveal" style="margin-top:2.5rem">
+        <span class="eyebrow">🎓 Certificação</span>
+        <h2>Seu <span class="gradient-text">Certificado</span></h2>
+        <p>Conclua <strong>todos os 12 módulos (100%)</strong> e tire <strong>70% ou mais em todos os quizzes</strong> para gerar seu certificado verificável.</p>
+      </div>
+
+      <!-- Checklist de requisitos -->
+      <section class="card" style="max-width:860px;margin-inline:auto" aria-label="Requisitos do certificado">
+        <h3 style="margin-bottom:.6rem">📋 Requisitos</h3>
+        <div id="cert-checklist"></div>
+        <div class="flex gap-2 wrap mt-3">
+          <a class="btn btn-primary" href="dashboard.html">Ir ao meu painel →</a>
+          <a class="btn btn-secondary" href="quizzes.html">Fazer quizzes</a>
+        </div>
+      </section>
+
+      <!-- Bloqueado -->
+      <div id="cert-locked" class="card card-glass hidden" style="max-width:860px;margin:1.6rem auto 0;text-align:center">
+        <div style="font-size:3rem" aria-hidden="true">🔒</div>
+        <h3 class="mt-1">Quase lá!</h3>
+        <p class="mt-1">Complete os itens pendentes acima e esta página se transforma na sua cerimônia de formatura — com confete, certificado desenhado em canvas e código de verificação único.</p>
+      </div>
+
+      <!-- Desbloqueado -->
+      <section id="cert-unlocked" class="hidden mt-4" aria-label="Seu certificado gerado">
+        <div class="cert-frame">
+          <canvas id="cert-canvas" class="certificate-paper" width="1600" height="1130" style="width:100%;height:auto;border-radius:12px;box-shadow:var(--shadow)" aria-label="Certificado de conclusão da NeuroMind Academy"></canvas>
+        </div>
+        <div class="cert-actions">
+          <button class="btn btn-primary btn-lg" id="btn-cert-png" type="button">⬇️ Baixar PNG</button>
+          <button class="btn btn-secondary btn-lg" id="btn-cert-pdf" type="button">🖨️ Baixar PDF (imprimir)</button>
+          <button class="btn btn-warm btn-lg" id="btn-cert-share" type="button">🚀 Compartilhar</button>
+        </div>
+        <p class="text-center muted mt-2" style="font-size:.9rem">O código de verificação no rodapé do certificado é gerado a partir do seu nome, XP e progresso — único e conferível.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/certificates.js"></script>
+</body>
+</html>

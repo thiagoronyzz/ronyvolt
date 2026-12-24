@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quizzes da NeuroMind Academy — 120 questões interativas sobre os 12 módulos. Acerte 70%+ e ganhe XP.">
+  <meta name="theme-color" content="#6C3AED">
+  <title>Quizzes · NeuroMind Academy</title>
+  <script>try{var s=JSON.parse(localStorage.getItem("neuromind_v1")||"{}");document.documentElement.setAttribute("data-theme",s.theme||"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <div class="container" style="padding-bottom:4rem">
+      <div class="section-head reveal" style="margin-top:2.5rem">
+        <span class="eyebrow">📝 Avaliações</span>
+        <h2>Quizzes <span class="gradient-text">NeuroMind</span></h2>
+        <p>120 questões inteligentes em 5 formatos — múltipla escolha, verdadeiro/falso, ordenação, complete o código e associação. Questões e alternativas embaralham a cada tentativa. <strong>70%+ rende +25 XP; 100% rende +50 XP.</strong></p>
+      </div>
+
+      <!-- Lista de módulos -->
+      <section id="quiz-module-list" aria-label="Escolha o módulo do quiz">
+        <div class="grid-2" data-quiz-list></div>
+      </section>
+
+      <!-- Jogando -->
+      <section id="quiz-play" class="hidden" aria-label="Quiz em andamento">
+        <div class="quiz-shell">
+          <div class="card" style="padding:1.8rem">
+            <div class="flex gap-2 wrap" style="align-items:center;justify-content:space-between">
+              <div>
+                <span class="chip" id="quiz-type-chip">Questão</span>
+                <h3 id="quiz-title" style="font-size:1.25rem;margin-top:.5rem">Quiz</h3>
+              </div>
+              <div class="flex gap-2 wrap" style="align-items:center">
+                <span class="chip chip-warm" id="quiz-timer" title="Tempo decorrido">00:00</span>
+                <label class="switch" title="Mostrar/ocultar contagem (o registro de tempo é sempre feito)">
+                  <input type="checkbox" id="quiz-timer-toggle" checked>
+                  <span class="track"></span><span style="font-weight:700;font-size:.9rem">Timer</span>
+                </label>
+                <button class="btn btn-ghost btn-sm" id="btn-quiz-quit" type="button">✕ Sair</button>
+              </div>
+            </div>
+
+            <div class="progress-label mt-3"><span id="quiz-progress-label">Questão 1 de 10</span></div>
+            <div class="progress-track"><div class="progress-bar" id="quiz-progress-bar"></div></div>
+
+            <div id="quiz-question-area" class="mt-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resultado -->
+      <section id="quiz-result" class="hidden" aria-label="Resultado do quiz">
+        <div class="quiz-shell">
+          <div class="card" style="text-align:center;padding:2.2rem">
+            <div class="result-ring-wrap">
+              <div style="position:relative;width:210px;height:210px">
+                <svg class="ring-svg" width="210" height="210" viewBox="0 0 200 200" role="img" aria-label="Anel de progresso da pontuação">
+                  <defs>
+                    <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#6C3AED"/>
+                      <stop offset="100%" stop-color="#06D6A0"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-bg" cx="100" cy="100" r="84" fill="none" stroke-width="14"/>
+                  <circle class="ring-fg" id="quiz-ring-fg" cx="100" cy="100" r="84" fill="none" stroke-width="14"/>
+                </svg>
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+                  <div id="quiz-score-big" style="font-size:2.4rem;font-weight:900;line-height:1">0/10</div>
+                  <div id="quiz-pct-ring" style="font-weight:800;color:var(--accent)">0%</div>
+                </div>
+              </div>
+              <h3 id="quiz-classification" style="font-size:1.5rem">—</h3>
+              <p id="quiz-xp-gain" class="chip chip-warm" style="font-size:.95rem">+0 XP</p>
+              <div class="flex gap-1 wrap flex-center">
+                <button class="btn btn-primary" id="btn-quiz-retry" type="button">🔁 Tentar novamente</button>
+                <button class="btn btn-secondary" id="btn-quiz-back" type="button">← Voltar à lista</button>
+              </div>
+            </div>
+            <div id="quiz-review" class="mt-4" style="text-align:left"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

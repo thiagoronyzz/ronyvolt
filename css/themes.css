@@ -1,0 +1,43 @@
+/* ============================================================
+   NEUROMIND ACADEMY — themes.css
+   Tema claro, transições suaves e ajustes por tema.
+   O tema é aplicado em <html data-theme="dark|light">.
+   ============================================================ */
+
+html[data-theme="light"] {
+  --bg: #F8FAFC;
+  --bg-soft: #EEF2F7;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --surface-3: #E2E8F0;
+  --border: rgba(108, 58, 237, .18);
+  --border-strong: rgba(108, 58, 237, .4);
+  --text: #0F172A;
+  --text-2: #475569;
+  --text-3: #94A3B8;
+  --glass: rgba(255, 255, 255, .82);
+  --shadow: 0 20px 50px rgba(76, 29, 149, .14);
+  --shadow-sm: 0 8px 24px rgba(76, 29, 149, .10);
+  --code-bg: #1E1B2E;
+  --primary-light: #7C3AED;
+}
+
+/* transição suave ao trocar de tema (sem piscar) */
+body, .card, .btn, .header, .sidebar, .modal-box, input, select, textarea {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+}
+
+/* hero: no tema claro, o canvas de partículas ganha leveza */
+html[data-theme="light"] .hero::before { opacity: .55; }
+html[data-theme="light"] .timeline-line { opacity: .85; }
+
+/* certificado: papel sempre claro, independente do tema */
+.certificate-paper { --text: #1E293B; --text-2: #475569; }
+
+/* ícone do toggle troca conforme o tema (via JS/HTML) */
+.theme-icon-sun { display: none; }
+html[data-theme="light"] .theme-icon-sun { display: inline-flex; }
+html[data-theme="light"] .theme-icon-moon { display: none; }
+
+/* canvas de fundo da landing no tema claro fica atrás com blend suave */
+html[data-theme="light"] #neural-bg { opacity: .5; }
