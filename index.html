@@ -1,40 +1,229 @@
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>R-volt</title>
-    <style>
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        user-select: none;
-        -webkit-user-select: none;
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NeuroMind Academy — a plataforma mais completa e interativa para aprender Inteligência Artificial do zero ao mestre. 100% gratuita e prática.">
+  <meta name="theme-color" content="#6C3AED">
+  <title>NeuroMind Academy — Domine Inteligência Artificial</title>
+  <script>try{var s=JSON.parse(localStorage.getItem("neuromind_v1")||"{}");document.documentElement.setAttribute("data-theme",s.theme||"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <canvas id="neural-bg" aria-hidden="true"></canvas>
+      <div class="container hero-content">
+        <span class="eyebrow reveal">🧠 Plataforma de ensino de IA · 100% gratuita</span>
+        <h1 class="reveal reveal-delay-1"><span id="typing-text"></span><span class="typing-caret" aria-hidden="true"></span></h1>
+        <p class="subtitle reveal reveal-delay-2">A plataforma mais completa e interativa para você conquistar o futuro da tecnologia — <strong>100% gratuita e prática</strong>. Nada de vídeo passivo: aqui você aprende fazendo, treinando redes neurais de verdade no navegador.</p>
+        <div class="hero-ctas reveal reveal-delay-3">
+          <a class="btn btn-primary btn-lg btn-pulse" href="dashboard.html">COMEÇAR AGORA →</a>
+          <a class="btn btn-secondary btn-lg" href="#trilha">Ver trilha completa ↓</a>
+        </div>
+        <div class="hero-stats reveal reveal-delay-3" aria-label="Números da plataforma">
+          <div class="hero-stat"><div class="num" data-count="12">0</div><div class="lbl">Módulos</div></div>
+          <div class="hero-stat"><div class="num" data-count="65" data-suffix="+">0</div><div class="lbl">Lições interativas</div></div>
+          <div class="hero-stat"><div class="num" data-count="120" data-suffix="+">0</div><div class="lbl">Questões de quiz</div></div>
+          <div class="hero-stat"><div class="num">🎓</div><div class="lbl">Certificado gratuito</div></div>
+        </div>
+        <div class="scroll-indicator" aria-hidden="true"><span>Descubra</span><span class="arrow">⌄</span></div>
+      </div>
+    </section>
+
+    <!-- ================= POR QUE A NEUROMIND ================= -->
+    <section class="section" style="padding-top:1rem">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">✨ Diferenciais</span>
+          <h2>Por que a <span class="gradient-text">NeuroMind?</span></h2>
+          <p>Não é mais um curso para “assistir”. É um ambiente para <strong>construir</strong> — cada conceito vira experimento que você roda, quebra e entende.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card why-card tilt reveal">
+            <div class="card-icon" aria-hidden="true">🧠</div>
+            <h3>Aprendizado Adaptativo</h3>
+            <p>O sistema identifica suas dificuldades e adapta o conteúdo — seu XP, conquistas e streak mostram exatamente onde você está e o que vem a seguir.</p>
+          </article>
+          <article class="card why-card tilt reveal reveal-delay-1">
+            <div class="card-icon" aria-hidden="true">⚡</div>
+            <h3>100% Interativo</h3>
+            <p>Nada de vídeos passivos. Aqui você <strong>pratica em tempo real</strong>: perceptron, gradient descent, tokenizador e uma rede neural que você treina com os próprios olhos.</p>
+          </article>
+          <article class="card why-card tilt reveal reveal-delay-2">
+            <div class="card-icon" aria-hidden="true">🎮</div>
+            <h3>Gamificado</h3>
+            <p>Ganhe XP, suba de nível, desbloqueie conquistas, mantenha seu streak e desafie-se no ranking pessoal — aprender vira um jogo que você quer continuar jogando.</p>
+          </article>
+          <article class="card why-card tilt reveal reveal-delay-3">
+            <div class="card-icon" aria-hidden="true">🏆</div>
+            <h3>Certificado</h3>
+            <p>Prove seu conhecimento com um certificado personalizado e verificável ao concluir os 12 módulos e todos os quizzes com 70% ou mais.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRILHA ================= -->
+    <section class="section" id="trilha" style="background:var(--bg-soft)">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">🗺️ Jornada completa</span>
+          <h2>Trilha de <span class="gradient-text">Aprendizado</span></h2>
+          <p>12 módulos, do zero absoluto ao projeto final de carreira. Clique em cada módulo para ver os tópicos — e comece pelo primeiro.</p>
+        </div>
+        <div class="timeline" id="landing-timeline" aria-label="Timeline dos 12 módulos"></div>
+      </div>
+    </section>
+
+    <!-- ================= PLAYGROUND PREVIEW ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">🧪 Laboratório Neural</span>
+          <h2>Experimente agora. <span class="gradient-text">Sem cadastro. Sem enrolação.</span></h2>
+          <p>Este é um perceptron de verdade — o mesmo que você vai treinar no laboratório. Mexa nos pesos e veja a fronteira de decisão se mover:</p>
+        </div>
+        <div class="card card-glass reveal" style="max-width:920px;margin-inline:auto">
+          <div class="exp-grid" style="grid-template-columns:1.4fr 1fr">
+            <div>
+              <canvas id="mini-perceptron" class="playground-canvas" width="560" height="320" aria-label="Canvas do mini perceptron interativo"></canvas>
+              <div class="equacao mt-2" id="mp-eq" aria-live="polite"></div>
+            </div>
+            <div>
+              <div class="control-card">
+                <h4>Peso w₁ <span class="chip chip-accent" data-tooltip="Confiança do neurônio na evidência x₁ (horizontal)">?</span></h4>
+                <div class="slider-row"><input type="range" class="slider" id="mp-w1" min="-3" max="3" step="0.1" value="1.2" aria-label="Peso w1"><span class="val" id="mp-w1-v">1.2</span></div>
+              </div>
+              <div class="control-card">
+                <h4>Peso w₂</h4>
+                <div class="slider-row"><input type="range" class="slider" id="mp-w2" min="-3" max="3" step="0.1" value="0" aria-label="Peso w2"><span class="val" id="mp-w2-v">0.0</span></div>
+              </div>
+              <div class="control-card">
+                <h4>Viés b</h4>
+                <div class="slider-row"><input type="range" class="slider" id="mp-bias" min="-3" max="3" step="0.1" value="0" aria-label="Viés"><span class="val" id="mp-bias-v">0.0</span></div>
+              </div>
+              <p class="exp-hint">💡 Dica: zere w₁ e suba w₂ para ver a reta girar 90°. No laboratório você treina o perceptron automaticamente.</p>
+              <a class="btn btn-primary btn-block mt-2" href="playground.html#perceptron">Ir ao Laboratório completo →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMO FUNCIONA ================= -->
+    <section class="section" style="background:var(--bg-soft);padding-top:4rem">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">🚀 Como funciona</span>
+          <h2>Simples por fora, <span class="gradient-text">profundo por dentro</span></h2>
+        </div>
+        <div class="steps-grid">
+          <article class="card step-card tilt reveal">
+            <div class="step-num" aria-hidden="true">1</div>
+            <h3>Escolha seu módulo</h3>
+            <p>Doze módulos sequenciais, do fundamento à IA generativa. Seu progresso, XP e conquistas ficam salvos automaticamente.</p>
+          </article>
+          <article class="card step-card tilt reveal reveal-delay-1">
+            <div class="step-num" aria-hidden="true">2</div>
+            <h3>Aprenda praticando</h3>
+            <p>Lições curtas com verificações relâmpago, código de verdade e experimentos no Laboratório Neural — cada um rende +30 XP.</p>
+          </article>
+          <article class="card step-card tilt reveal reveal-delay-2">
+            <div class="step-num" aria-hidden="true">3</div>
+            <h3>Conquiste seu certificado</h3>
+            <p>Feche os quizzes com 70%+, complete a trilha e gere seu certificado verificável com código único, em PNG ou PDF.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEPOIMENTOS ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">💬 Depoimentos</span>
+          <h2>Quem aprendeu, <span class="gradient-text">recomenda</span></h2>
+        </div>
+        <div class="grid-3">
+          <article class="card testimonial tilt reveal">
+            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p>“Eu abria curso de IA há anos e fechava no terceiro vídeo. Na NeuroMind, o perceptron mexendo na minha mão fez a chave virar em 10 minutos. Fechei a trilha em 5 semanas — e hoje trabalho com dados.”</p>
+            <div class="who">
+              <span class="avatar" style="background:linear-gradient(135deg,#6C3AED,#38BDF8)" aria-hidden="true">MC</span>
+              <span><strong style="display:block;color:var(--text)">Marina Costa</strong><span class="muted" style="font-size:.9rem">Cientista de Dados jr. · São Paulo, SP</span></span>
+            </div>
+          </article>
+          <article class="card testimonial tilt reveal reveal-delay-1">
+            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p>“Sou professor de matemática e sempre achei o salto para ML intimidador. O Módulo 2 explica gradiente descendo uma montanha de olhos vendados — meus alunos agora entendem backpropagation melhor que eu.”</p>
+            <div class="who">
+              <span class="avatar" style="background:linear-gradient(135deg,#06D6A0,#6C3AED)" aria-hidden="true">RP</span>
+              <span><strong style="display:block;color:var(--text)">Ricardo Almeida</strong><span class="muted" style="font-size:.9rem">Professor de Matemática · Belo Horizonte, MG</span></span>
+            </div>
+          </article>
+          <article class="card testimonial tilt reveal reveal-delay-2">
+            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p>“O tokenizador e o gerador de texto do laboratório explicam LLM melhor que muito artigo que eu li. E o certificado com código verificável impressionou meu recrutador na entrevista.”</p>
+            <div class="who">
+              <span class="avatar" style="background:linear-gradient(135deg,#F59E0B,#EF4444)" aria-hidden="true">JS</span>
+              <span><strong style="display:block;color:var(--text)">Jéssica Santos</strong><span class="muted" style="font-size:.9rem">Engenheira de Prompt · Recife, PE</span></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="numbers-band reveal mt-4" aria-label="Números da plataforma">
+          <div><div class="big-num gradient-text" data-count="12480">0</div><div class="lbl">Alunos aprendendo</div></div>
+          <div><div class="big-num gradient-text" data-count="65">0</div><div class="lbl">Lições interativas</div></div>
+          <div><div class="big-num gradient-text" data-count="120">0</div><div class="lbl">Questões de quiz</div></div>
+          <div><div class="big-num gradient-text" data-count="7">0</div><div class="lbl">Experimentos no laboratório</div></div>
+        </div>
+
+        <div class="text-center mt-4 reveal">
+          <a class="btn btn-primary btn-lg btn-pulse" href="dashboard.html">Começar minha jornada →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/playground.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // fundo de rede neural do hero
+      NMAnim.initNeuralCanvas(document.getElementById("neural-bg"));
+
+      // timeline dos 12 módulos a partir dos dados reais
+      NMApp.buildTimeline(document.getElementById("landing-timeline"));
+
+      // efeito typing no título principal
+      const target = document.getElementById("typing-text");
+      const text = "Domine Inteligência Artificial. Do Zero ao Mestre.";
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { target.textContent = text; }
+      else {
+        let i = 0;
+        (function type() {
+          if (i <= text.length) {
+            target.textContent = text.slice(0, i++);
+            setTimeout(type, 42);
+          }
+        })();
       }
-      html, body, #root {
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        background: #05070c;
-        color: #f4f7ff;
-        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      }
-      ::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-      }
-      ::-webkit-scrollbar-track {
-        background: rgba(10, 14, 24, 0.8);
-      }
-      ::-webkit-scrollbar-thumb {
-        background: linear-gradient(180deg, #ff3b30, #ff9500);
-        border-radius: 3px;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    });
+  </script>
+</body>
 </html>

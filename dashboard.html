@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Seu painel na NeuroMind Academy: XP, nível, streak, módulos, conquistas e ranking pessoal.">
+  <meta name="theme-color" content="#6C3AED">
+  <title>Dashboard · NeuroMind Academy</title>
+  <script>try{var s=JSON.parse(localStorage.getItem("neuromind_v1")||"{}");document.documentElement.setAttribute("data-theme",s.theme||"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <div class="container" style="padding-bottom:3rem">
+      <!-- Cabeçalho do aluno -->
+      <section class="dash-hero reveal" aria-label="Seu progresso">
+        <span class="level-badge">🏅 <span data-level-label>Nível 1 — Curioso Digital</span></span>
+        <h2 class="mt-2" style="font-size:clamp(1.6rem,4vw,2.3rem)"><span id="dash-greeting">Olá</span>, <span data-user-name>Aluno</span>! 👋</h2>
+        <p id="dash-level-sub" class="mt-1">Sua jornada de IA começou.</p>
+        <div class="mt-3" style="max-width:640px">
+          <div class="progress-label"><span id="dash-xp-text">0 XP</span><span class="pct" id="dash-xp-pct">0%</span></div>
+          <div class="progress-track" style="height:18px"><div class="progress-bar warm" id="dash-xp-bar"></div></div>
+        </div>
+        <div class="flex gap-2 wrap mt-3" style="align-items:center">
+          <label class="switch" data-tooltip="Sequencial: libera um módulo por vez, conforme você conclui o anterior">
+            <input type="checkbox" id="seq-toggle">
+            <span class="track"></span>
+            <span style="font-weight:700;font-size:.92rem">Modo sequencial <span class="muted" style="font-weight:500">(um módulo desbloqueia o próximo)</span></span>
+          </label>
+          <span class="chip chip-warm" data-streak-pill>🔥 0 dias</span>
+        </div>
+      </section>
+
+      <!-- Estatísticas -->
+      <section class="stat-grid" aria-label="Suas estatísticas">
+        <article class="card stat-card reveal">
+          <span class="stat-ic" id="stat-streak-icon" aria-hidden="true">🔥</span>
+          <span><span class="stat-num" id="stat-streak">0</span><br><span class="stat-lbl">Dias de streak</span></span>
+        </article>
+        <article class="card stat-card reveal reveal-delay-1">
+          <span class="stat-ic" aria-hidden="true">📚</span>
+          <span><span class="stat-num" id="stat-lessons">0/65</span><br><span class="stat-lbl">Lições completas</span></span>
+        </article>
+        <article class="card stat-card reveal reveal-delay-2">
+          <span class="stat-ic" aria-hidden="true">⚡</span>
+          <span><span class="stat-num" id="stat-xp">0</span><br><span class="stat-lbl">XP total</span></span>
+        </article>
+        <article class="card stat-card reveal reveal-delay-3">
+          <span class="stat-ic" aria-hidden="true">⏱️</span>
+          <span><span class="stat-num" id="study-timer-live" style="font-size:1.35rem">0s</span><br><span class="stat-lbl">Tempo de estudo</span></span>
+        </article>
+      </section>
+
+      <!-- Continuar estudando -->
+      <section aria-label="Continuar estudando">
+        <div class="card continue-card reveal" id="continue-card"></div>
+      </section>
+
+      <!-- Módulos -->
+      <section class="mt-4" aria-label="Seus módulos">
+        <div class="section-head reveal" style="margin-bottom:1.6rem;text-align:left;max-width:none">
+          <h2 style="font-size:1.7rem">Seus módulos <span class="gradient-text">🧭</span></h2>
+          <p>Doze módulos até o certificado. Passe o mouse para ver os tópicos — clique para estudar.</p>
+        </div>
+        <div class="grid-3" id="dash-modules"></div>
+      </section>
+
+      <!-- Conquistas -->
+      <section class="mt-4" aria-label="Suas conquistas">
+        <div class="section-head reveal" style="margin-bottom:1.6rem;text-align:left;max-width:none">
+          <h2 style="font-size:1.7rem">Conquistas <span class="gradient-text">🏆</span></h2>
+          <p id="ach-progress">0 de 12 medalhas</p>
+        </div>
+        <div class="ach-grid" id="dash-achievements"></div>
+      </section>
+
+      <!-- Ranking pessoal -->
+      <section class="mt-4" aria-label="Seu ranking pessoal">
+        <div class="card reveal">
+          <h3>📈 Seu XP nos últimos 7 dias</h3>
+          <p class="mt-1">Barras: seu XP por dia. Linha tracejada: a <strong>média fictícia dos alunos</strong> (45 XP/dia). O objetivo? Ficar consistentemente acima dela.</p>
+          <canvas id="xp-chart" width="900" height="300" class="mt-2" aria-label="Gráfico de XP dos últimos 7 dias"></canvas>
+          <div class="flex gap-2 wrap mt-2" style="font-size:.88rem">
+            <span><span class="legend-dot" style="background:#8B5CF6"></span>Você</span>
+            <span><span class="legend-dot" style="background:#F59E0B"></span>Média dos alunos (fictícia)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ações -->
+      <section class="mt-4 flex gap-2 wrap" aria-label="Ações da conta">
+        <a class="btn btn-primary" href="playground.html">🧪 Abrir o Laboratório</a>
+        <a class="btn btn-secondary" href="quizzes.html">📝 Fazer um quiz</a>
+        <a class="btn btn-secondary" href="certificado.html">🎓 Meu certificado</a>
+        <button class="btn btn-ghost" id="btn-reset-progress" style="color:var(--danger)">🗑️ Zerar todo o progresso</button>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Modal de boas-vindas: nome do aluno -->
+  <div class="modal-backdrop" id="name-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
+    <div class="modal-box" style="position:relative;text-align:center">
+      <span style="font-size:3rem" aria-hidden="true">🧠</span>
+      <h3 id="name-modal-title" class="mt-1">Bem-vindo(a) à NeuroMind!</h3>
+      <p class="mt-1">Como podemos te chamar? Seu nome vai aparecer no dashboard e no seu certificado de conclusão.</p>
+      <form id="name-form" class="mt-3" style="text-align:left">
+        <div class="field">
+          <label for="student-name">Seu nome (ou apelido)</label>
+          <input class="input" id="student-name" type="text" placeholder="Ex.: Ada Lovelace" maxlength="40" autocomplete="name">
+        </div>
+        <button class="btn btn-primary btn-block mt-3" type="submit">Começar minha jornada →</button>
+      </form>
+      <p class="muted mt-2" style="font-size:.85rem">Sem cadastro, sem servidor: seus dados ficam só neste navegador.</p>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const P = NMProgress, D = NEUROMIND_DATA;
+      const esc = NMApp.escapeHtml;
+
+      // saudação por horário + modal de nome na primeira visita
+      const hNow = new Date().getHours();
+      document.getElementById("dash-greeting").textContent =
+        hNow < 12 ? "Bom dia" : hNow < 18 ? "Boa tarde" : "Boa noite";
+      setTimeout(() => NMApp.ensureNameModal(), 600);
+
+      function render() {
+        const info = P.levelInfo(P.state.xp);
+        const total = D.totalLessons;
+        const doneCount = P.state.completedLessons.length;
+
+        // nível e barra de XP
+        document.querySelectorAll("[data-level-label]").forEach(el => el.textContent = "Nível " + info.level + " — " + info.title);
+        document.getElementById("dash-xp-bar").style.width = info.pct + "%";
+        document.getElementById("dash-xp-pct").textContent = info.pct + "%";
+        document.getElementById("dash-xp-text").textContent = info.isMax
+          ? info.xp.toLocaleString("pt-BR") + " XP · nível máximo! 🏆"
+          : info.currentXp.toLocaleString("pt-BR") + " / " + info.needed.toLocaleString("pt-BR") + " XP para o Nível " + (info.level + 1) + " (" + info.nextTitle + ")";
+        document.getElementById("dash-level-sub").innerHTML = info.isMax
+          ? "Você atingiu o <strong>apogeu da NeuroMind</strong>. Agora, ensine outros!"
+          : "Faltam <strong>" + (info.nextXp - info.xp).toLocaleString("pt-BR") + " XP</strong> para virar " + esc(info.nextTitle) + ".";
+
+        // estatísticas
+        const streakEl = document.getElementById("stat-streak");
+        streakEl.textContent = P.state.streak;
+        document.getElementById("stat-streak-icon").innerHTML = P.state.streak >= 3
+          ? '<span class="fire-anim">🔥</span>' : "🔥";
+        document.getElementById("stat-lessons").textContent = doneCount + "/" + total;
+        document.getElementById("stat-xp").textContent = P.state.xp.toLocaleString("pt-BR");
+        document.getElementById("study-timer-live").textContent = NMApp.formatDuration(P.state.studySeconds);
+
+        // toggle sequencial
+        document.getElementById("seq-toggle").checked = !!P.state.sequential;
+
+        // continuar estudando
+        const last = P.state.lastLesson;
+        let contMod, contLesson;
+        if (last && P.moduleById(last.moduleId)) {
+          contMod = P.moduleById(last.moduleId);
+          contLesson = contMod.lessons.find(l => l.id === last.lessonId) || contMod.lessons[0];
+          if (P.isLessonComplete(contLesson.id)) {
+            const idx = contMod.lessons.findIndex(l => l.id === contLesson.id);
+            if (idx < contMod.lessons.length - 1) contLesson = contMod.lessons[idx + 1];
+          }
+        } else {
+          contMod = D.modules[0];
+          contLesson = contMod.lessons[0];
+        }
+        const cprog = P.moduleProgress(contMod.id);
+        document.getElementById("continue-card").innerHTML =
+          '<span class="card-icon" style="font-size:2rem;width:72px;height:72px">' + contMod.icon + "</span>" +
+          '<div style="flex:1;min-width:240px"><span class="chip chip-accent">▶ CONTINUAR ESTUDANDO</span>' +
+          '<h3 style="margin:.5rem 0 .25rem;font-size:1.25rem">Módulo ' + contMod.id + " — " + esc(contMod.title) + "</h3>" +
+          '<p style="font-size:.95rem">Próxima lição: <strong>' + esc(contLesson.title) + "</strong></p>" +
+          '<div class="progress-label mt-2" style="max-width:420px"><span>Progresso do módulo</span><span class="pct">' + cprog.pct + "%</span></div>" +
+          '<div class="progress-track" style="max-width:420px"><div class="progress-bar" style="width:' + cprog.pct + '%"></div></div></div>' +
+          '<a class="btn btn-primary btn-lg" href="curso.html?modulo=' + contMod.id + "&licao=" + contLesson.id + '">Continuar →</a>';
+
+        // módulos
+        document.getElementById("dash-modules").innerHTML = D.modules.map(m => {
+          const pr = P.moduleProgress(m.id);
+          const unlocked = P.isModuleUnlocked(m.id);
+          const best = P.state.quizBest[m.id] || 0;
+          const topics = m.lessons.map(l => esc(l.title)).slice(0, 3).join(" · ") + "…";
+          return (
+            '<article class="card module-card tilt' + (unlocked ? "" : " locked") + '">' +
+            (unlocked ? "" :
+              '<div class="lock-veil"><span style="font-size:2.2rem" aria-hidden="true">🔒</span>' +
+              "<strong>Módulo bloqueado</strong><span style=\"font-size:.88rem\">Conclua o Módulo " + (m.id - 1) + " (modo sequencial)</span></div>") +
+            '<div class="mc-content">' +
+            '<div class="mc-top"><span class="card-icon">' + m.icon + "</span>" +
+            "<div><span class=\"chip\">MÓDULO " + m.id + "</span>" +
+            (pr.pct === 100 ? ' <span class="chip chip-success">✓ Completo</span>' : "") +
+            "<h3 class=\"mt-1\">" + esc(m.title) + "</h3></div></div>" +
+            '<p class="topics" data-tooltip="' + esc(m.lessons.map(l => l.title).join(" • ")) + '">' + topics + "</p>" +
+            '<div class="progress-label"><span>' + pr.completed + "/" + pr.total + " lições</span><span class=\"pct\">" + pr.pct + "%</span></div>" +
+            '<div class="progress-track"><div class="progress-bar" style="width:' + pr.pct + '%"></div></div>' +
+            (best ? '<p style="font-size:.85rem">📝 Melhor quiz: <strong>' + best + "%</strong></p>" : "") +
+            "</div>" +
+            (unlocked
+              ? '<a class="btn ' + (pr.pct === 100 ? "btn-secondary" : "btn-primary") + ' btn-block mc-link" href="curso.html?modulo=' + m.id + '">' + (pr.pct ? "Continuar módulo →" : "Começar módulo →") + "</a>"
+              : '<span class="btn btn-secondary btn-block mc-link disabled" aria-disabled="true">🔒 Bloqueado</span>') +
+            "</article>"
+          );
+        }).join("");
+
+        // conquistas
+        document.getElementById("ach-progress").textContent =
+          P.state.achievements.length + " de " + D.achievements.length + " medalhas conquistadas";
+        document.getElementById("dash-achievements").innerHTML = D.achievements.map(a => {
+          const has = P.state.achievements.includes(a.id);
+          return (
+            '<article class="card achievement-card' + (has ? " unlocked" : " locked") + '" data-tooltip="' + esc(a.desc) + '">' +
+            '<div class="ach-icon" aria-hidden="true">' + (has ? a.icon : "❓") + "</div>" +
+            "<h4 style=\"font-size:.98rem\">" + esc(a.title) + "</h4>" +
+            '<p style="font-size:.84rem">' + esc(a.desc) + "</p>" +
+            (has ? '<span class="chip chip-warm mt-1">Desbloqueada</span>' : '<span class="chip mt-1">Bloqueada</span>') +
+            "</article>"
+          );
+        }).join("");
+
+        drawChart();
+        NMAnim.initTilt(document.getElementById("dash-modules"));
+        NMAnim.initReveal(document.getElementById("dash-modules"));
+      }
+
+      function drawChart() {
+        const canvas = document.getElementById("xp-chart");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+        const days = [];
+        const today = new Date();
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(today); d.setDate(today.getDate() - i);
+          const key = P.dayKey(d);
+          const label = d.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "");
+          days.push({ label, xp: P.state.xpHistory[key] || 0, isToday: i === 0 });
+        }
+        const maxV = Math.max(60, ...days.map(d => d.xp), 45);
+        const padL = 52, padB = 38, padT = 24;
+        const chartH = H - padB - padT;
+        const slotW = (W - padL - 24) / 7;
+        const barW = Math.min(64, slotW * .55);
+
+        // grade + média
+        ctx.strokeStyle = "rgba(148,163,184,.18)"; ctx.lineWidth = 1;
+        ctx.fillStyle = "#94A3B8"; ctx.font = "12px Inter,sans-serif"; ctx.textAlign = "right";
+        for (let g = 0; g <= 4; g++) {
+          const v = maxV * g / 4;
+          const y = padT + chartH - (v / maxV) * chartH;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - 16, y); ctx.stroke();
+          ctx.fillText(Math.round(v), padL - 8, y + 4);
+        }
+        // linha da média fictícia (45 XP)
+        const avgY = padT + chartH - (45 / maxV) * chartH;
+        ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 2.5; ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.moveTo(padL, avgY); ctx.lineTo(W - 16, avgY); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#F59E0B"; ctx.textAlign = "right";
+        ctx.fillText("média 45", W - 20, avgY - 8);
+
+        days.forEach((d, i) => {
+          const x = padL + i * slotW + (slotW - barW) / 2;
+          const h = (d.xp / maxV) * chartH;
+          const y = padT + chartH - h;
+          const grad = ctx.createLinearGradient(0, y, 0, padT + chartH);
+          grad.addColorStop(0, d.isToday ? "#06D6A0" : "#8B5CF6");
+          grad.addColorStop(1, "#6C3AED");
+          ctx.fillStyle = grad;
+          ctx.beginPath(); ctx.roundRect(x, y, barW, Math.max(h, 3), 8); ctx.fill();
+          ctx.fillStyle = "#E2E8F0"; ctx.font = "bold 14px Inter,sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(d.xp, x + barW / 2, y - 8);
+          ctx.fillStyle = "#94A3B8"; ctx.font = "13px Inter,sans-serif";
+          ctx.fillText(d.isToday ? "hoje" : d.label, x + barW / 2, H - 12);
+        });
+        ctx.textAlign = "left";
+      }
+
+      // toggle sequencial
+      document.getElementById("seq-toggle").addEventListener("change", e => {
+        P.setSequential(e.target.checked);
+        NMToast.show(e.target.checked ? "🔒 Modo sequencial ligado" : "🔓 Modo livre ligado",
+          e.target.checked ? "Módulos desbloqueiam conforme você conclui o anterior." : "Todos os módulos estão abertos — pule à vontade!",
+          "info", "🗺️");
+        render();
+      });
+
+      // reset com confirmação em dois cliques
+      let armed = false, armTimer = null;
+      document.getElementById("btn-reset-progress").addEventListener("click", function () {
+        if (!armed) {
+          armed = true;
+          this.textContent = "⚠️ Clique de novo para apagar TUDO";
+          armTimer = setTimeout(() => { armed = false; this.textContent = "🗑️ Zerar todo o progresso"; }, 4000);
+          return;
+        }
+        clearTimeout(armTimer);
+        P.resetAll();
+        NMToast.show("Progresso zerado", "XP, lições, quizzes e conquistas foram apagados. Um novo começo!", "info", "🗑️");
+        setTimeout(() => location.reload(), 700);
+      });
+
+      document.addEventListener("nm:name-set", render);
+      render();
+    });
+  </script>
+</body>
+</html>

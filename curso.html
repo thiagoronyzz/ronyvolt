@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aula interativa da NeuroMind Academy — aprenda praticando, com verificações rápidas e experimentos.">
+  <meta name="theme-color" content="#6C3AED">
+  <title>Aula · NeuroMind Academy</title>
+  <script>try{var s=JSON.parse(localStorage.getItem("neuromind_v1")||"{}");document.documentElement.setAttribute("data-theme",s.theme||"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <div class="container">
+      <div class="course-layout">
+        <!-- Sidebar (drawer no mobile) -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+        <aside class="sidebar" id="lesson-sidebar" aria-label="Tópicos do módulo"></aside>
+
+        <!-- Conteúdo principal -->
+        <article>
+          <button class="btn btn-secondary btn-sm mb-2" id="btn-sidebar" type="button" style="display:none">☰ Tópicos do módulo</button>
+          <nav class="breadcrumb" id="lesson-breadcrumb" aria-label="Trilha de navegação"></nav>
+          <h2 id="lesson-title" style="font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:.8rem">Carregando lição…</h2>
+          <p class="flex gap-1 wrap mb-2" id="lesson-meta"></p>
+          <div class="lesson-body" id="lesson-body"></div>
+
+          <div class="card card-glass mt-4" style="text-align:center">
+            <p class="mb-2">Terminou de ler? Marque a lição como completa e ganhe <strong>+10 XP</strong> ⚡</p>
+            <button class="btn btn-primary btn-lg" id="btn-complete-lesson" type="button">Marcar como completa ✓ (+10 XP)</button>
+          </div>
+
+          <nav class="lesson-nav" aria-label="Navegação entre lições">
+            <a class="btn btn-secondary" id="btn-prev" href="dashboard.html">← Anterior</a>
+            <a class="btn btn-primary" id="btn-next" href="dashboard.html">Próxima →</a>
+          </nav>
+        </article>
+
+        <!-- Mini-mapa -->
+        <aside class="minimap" id="lesson-minimap" aria-label="Mapa da lição"></aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      NMApp.renderLessonPage();
+
+      const sideBtn = document.getElementById("btn-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      function fitButton() {
+        sideBtn.style.display = innerWidth <= 767 ? "inline-flex" : "none";
+      }
+      fitButton();
+      addEventListener("resize", fitButton);
+      sideBtn.addEventListener("click", () => document.body.classList.toggle("side-open"));
+      backdrop.addEventListener("click", () => document.body.classList.remove("side-open"));
+      document.querySelectorAll("#lesson-sidebar a").forEach(a =>
+        a.addEventListener("click", () => document.body.classList.remove("side-open")));
+    });
+  </script>
+</body>
+</html>
